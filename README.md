@@ -1,0 +1,49 @@
+# Factur-X pour WooCommerce
+
+Plugin WordPress qui émet des factures et avoirs électroniques **Factur-X (profil EN 16931)** pour les boutiques WooCommerce françaises, en vue de l'obligation d'émission du 1er septembre 2027 pour les PME, TPE et micro-entreprises.
+
+## Ce que fait la version 0.1
+
+- Facture émise au passage de la commande au statut choisi (« en cours » ou « terminée »).
+- Avoir (type 381) émis à chaque remboursement, avec référence à la facture d'origine (BT-25). Un remboursement saisi en montant seul est réparti au prorata des taux de TVA.
+- PDF/A-3 avec XML CII embarqué, validé contre le XSD officiel à chaque génération.
+- Numérotation continue et atomique (MySQL `LAST_INSERT_ID`), avec reprise d'un numéro réservé si une génération échoue : jamais de trou.
+- Champs SIREN/SIRET et n° de TVA au paiement (classique et blocs), clé de Luhn et clé de TVA française contrôlées.
+- Catégories de TVA : S (taux normal), E (franchise en base, VATEX-FR-FRANCHISE), K (intracommunautaire), G (export), Z.
+- Cadre de facturation BT-23 : B1/S1/M1, ou B2/S2/M2 pour une commande déjà payée.
+- Notes PMD, PMT et AAB (pénalités, indemnité de 40 €, escompte).
+- Encadré dans l'écran de commande, téléchargement sécurisé (gestionnaire ou client propriétaire), pièce jointe aux e-mails.
+- Compatible HPOS.
+
+## Structure
+
+```
+facturx-woocommerce.php   amorçage du plugin
+src/Core/                 modèle de facture, XML CII, PDF, identifiants (sans WordPress, testé)
+src/WP/                   réglages, paiement, numérotation, émission, téléchargements, e-mails
+tests/                    tests PHPUnit du cœur
+bin/fetch-validator.sh    télécharge le validateur officiel EN 16931 (schematron + Saxon)
+bin/build-zip.sh          construit l'archive installable dans build/
+```
+
+## Développement
+
+```bash
+composer install
+bin/fetch-validator.sh     # nécessite Java, pour les tests des règles métier EN 16931
+vendor/bin/phpunit
+bin/build-zip.sh           # archive à installer dans WordPress
+```
+
+Les tests valident trois factures types (B2B à deux taux, micro-entreprise en franchise, avoir) contre le XSD **et** le schematron officiel EN 16931 (aucune erreur).
+
+## Limites connues et points à vérifier
+
+- **Pas encore testé dans un vrai WooCommerce.** Le cœur est testé ; la couche WordPress a été relue mais pas exécutée. Prochaine étape : l'installer sur un site de test.
+- **Pas de transmission à une Plateforme Agréée** ni d'e-reporting B2C pour l'instant : c'est la future version payante.
+- Règles françaises BR-FR non vérifiées automatiquement (seules les règles EN 16931 le sont). À confirmer avec la spécification XP Z12-012 :
+  - codes BT-23 B2/S2/M2 pour une commande payée en ligne ;
+  - SIREN déclaré en BT-32 (schéma FC) pour un vendeur en franchise sans n° de TVA ;
+  - présence des notes PMD/PMT/AAB sur les factures aux particuliers.
+- Taxes composées (plusieurs taux sur une même ligne) : seul le premier taux est retenu.
+- Les dépendances Composer ne sont pas encore préfixées (php-scoper) : à faire avant une publication sur WordPress.org pour éviter les conflits avec d'autres plugins.
