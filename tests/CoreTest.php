@@ -49,6 +49,20 @@ class CoreTest extends TestCase {
 		$this->assertSame( 0.0, $invoice->due_amount() );
 	}
 
+	public function test_actual_vat_amounts_are_kept_within_tolerance() {
+		$invoice = Fixtures::b2b_invoice();
+		// WooCommerce a calculé la TVA ligne par ligne : 1 centime d'écart avec le calcul par taux.
+		$invoice->lines[0]->vat_amount = 15.0;
+		$invoice->lines[2]->vat_amount = 1.66;
+		$invoice->lines[1]->vat_amount = 1.30;
+		$this->assertSame( 16.66, $invoice->vat_breakdown()[0]['tax'] );
+		$this->assertSame( 124.91, $invoice->grand_total() );
+
+		// Un écart trop grand est ignoré : le calcul par taux reprend la main.
+		$invoice->lines[2]->vat_amount = 5.0;
+		$this->assertSame( 16.65, $invoice->vat_breakdown()[0]['tax'] );
+	}
+
 	public function test_business_process_code() {
 		$invoice = Fixtures::b2b_invoice();
 		$this->assertSame( 'B2', $invoice->business_process_code() );
@@ -65,6 +79,8 @@ class CoreTest extends TestCase {
 			'b2b'       => array( Fixtures::b2b_invoice() ),
 			'franchise' => array( Fixtures::franchise_invoice() ),
 			'avoir'     => array( Fixtures::credit_note() ),
+			'arrondi'   => array( Fixtures::rounded_by_line_invoice() ),
+			'intra-ue'  => array( Fixtures::intra_community_invoice() ),
 		);
 	}
 

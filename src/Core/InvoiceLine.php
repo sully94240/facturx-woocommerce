@@ -33,6 +33,17 @@ class InvoiceLine {
 	/** @var float Taux de TVA en pourcentage (BT-152). */
 	public $vat_rate = 0.0;
 
+	/**
+	 * Montant de TVA réellement facturé pour la ligne, s'il est connu.
+	 *
+	 * WooCommerce calcule la TVA ligne par ligne. En le reprenant, le total de
+	 * la facture est égal au montant payé. La norme EN 16931 tolère un écart
+	 * d'arrondi avec le calcul par taux (règle BR-CO-17).
+	 *
+	 * @var float|null
+	 */
+	public $vat_amount = null;
+
 	/** @var string Catégorie de TVA UNCL5305 (S, Z, E, AE, K, G, O). */
 	public $vat_category = 'S';
 

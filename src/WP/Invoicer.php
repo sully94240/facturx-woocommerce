@@ -143,6 +143,7 @@ class Invoicer {
 			/* translators: %s: numéro de facture */
 			$order->add_order_note( sprintf( __( 'Facture Factur-X %s émise.', 'facturx-woocommerce' ), $label ) );
 			$this->note_rounding_gap( $order, $invoice, (float) $order->get_total() );
+			$this->note_untaxed_lines( $order, $invoice );
 
 			do_action( 'fxwc_invoice_issued', $order, $label, $this->storage->path( $file ) );
 			return true;
@@ -302,9 +303,29 @@ class Invoicer {
 	 */
 	private function note_rounding_gap( \WC_Order $order, Invoice $invoice, $expected ) {
 		$gap = round( $invoice->grand_total() - $expected, 2 );
-		if ( 0.0 !== $gap ) {
+		if ( abs( $gap ) > 0.05 ) {
+			/* translators: 1: numéro, 2: écart en euros */
+			$order->add_order_note( sprintf( __( 'Factur-X : attention, le total TTC de %1$s diffère de %2$s € de celui de la commande. Vérifiez vos réglages de TVA (franchise en base, taux) avant d\'envoyer la facture ; corrigez ensuite par un avoir si besoin.', 'facturx-woocommerce' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
+		} elseif ( 0.0 !== $gap ) {
 			/* translators: 1: numéro, 2: écart en euros */
 			$order->add_order_note( sprintf( __( 'Factur-X : le total TTC de %1$s diffère de %2$s € de celui de WooCommerce (arrondi de TVA par taux imposé par la norme).', 'facturx-woocommerce' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
+		}
+	}
+
+	/**
+	 * Signale les lignes vendues en France sans TVA, souvent une erreur de
+	 * configuration des taxes dans WooCommerce.
+	 *
+	 * @param \WC_Order $order   Commande.
+	 * @param Invoice   $invoice Facture.
+	 */
+	private function note_untaxed_lines( \WC_Order $order, Invoice $invoice ) {
+		foreach ( $invoice->lines as $line ) {
+			if ( 'Z' === $line->vat_category ) {
+				/* translators: %s: numéro de facture */
+				$order->add_order_note( sprintf( __( 'Factur-X : la facture %s contient des lignes sans TVA pour un client en France. Vérifiez la configuration des taxes de WooCommerce.', 'facturx-woocommerce' ), $invoice->number ) );
+				return;
+			}
 		}
 	}
 

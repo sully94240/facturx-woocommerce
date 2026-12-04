@@ -147,13 +147,31 @@ class Invoice {
 					'rate'     => (float) $line->vat_rate,
 					'basis'    => 0.0,
 					'tax'      => 0.0,
+					'actual'   => 0.0,
+					'known'    => true,
 				);
 			}
 			$groups[ $key ]['basis'] += self::round( $line->net_amount );
+			if ( null === $line->vat_amount ) {
+				$groups[ $key ]['known'] = false;
+			} else {
+				$groups[ $key ]['actual'] += self::round( $line->vat_amount );
+			}
 		}
 		foreach ( $groups as $key => $group ) {
-			$groups[ $key ]['basis'] = self::round( $group['basis'] );
-			$groups[ $key ]['tax']   = self::round( $groups[ $key ]['basis'] * $group['rate'] / 100 );
+			$basis    = self::round( $group['basis'] );
+			$computed = self::round( $basis * $group['rate'] / 100 );
+			$tax      = $computed;
+			// TVA réellement facturée, si elle reste dans la tolérance de la norme (BR-CO-17).
+			if ( $group['known'] && abs( self::round( $group['actual'] ) - $computed ) < 1.0 ) {
+				$tax = self::round( $group['actual'] );
+			}
+			$groups[ $key ] = array(
+				'category' => $group['category'],
+				'rate'     => $group['rate'],
+				'basis'    => $basis,
+				'tax'      => $tax,
+			);
 		}
 		ksort( $groups );
 		return array_values( $groups );

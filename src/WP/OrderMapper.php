@@ -248,6 +248,7 @@ class OrderMapper {
 		}
 
 		list( $line->vat_category, $line->vat_rate ) = $this->vat( $item, $net, $tax, $invoice );
+		$line->vat_amount = 'S' === $line->vat_category ? round( $tax, 2 ) : 0.0;
 		return $line;
 	}
 
@@ -348,15 +349,24 @@ class OrderMapper {
 		if ( $order_total <= 0 ) {
 			return array();
 		}
-		$ratio  = min( 1, $amount / $order_total );
+		$amount = round( min( $amount, $order_total ), 2 );
+		$ratio  = $amount / $order_total;
+		$groups = $source->vat_breakdown();
 		$lines  = array();
-		$index  = 1;
-		foreach ( $source->vat_breakdown() as $group ) {
+		$left   = $amount;
+		foreach ( $groups as $i => $group ) {
+			// Répartit le montant TTC remboursé ; le dernier taux absorbe l'arrondi
+			// pour que le total de l'avoir soit exactement le montant remboursé.
+			$gross = ( count( $groups ) - 1 === $i ) ? $left : round( ( $group['basis'] + $group['tax'] ) * $ratio, 2 );
+			$left  = round( $left - $gross, 2 );
+			$net   = round( $gross / ( 1 + $group['rate'] / 100 ), 2 );
+
 			$line               = new InvoiceLine();
-			$line->id           = (string) $index++;
+			$line->id           = (string) ( $i + 1 );
 			$line->name         = 'Remboursement partiel' . ( 'S' === $group['category'] ? ' (TVA ' . str_replace( '.', ',', (string) $group['rate'] ) . ' %)' : '' );
 			$line->quantity     = 1;
-			$line->net_amount   = round( $group['basis'] * $ratio, 2 );
+			$line->net_amount   = $net;
+			$line->vat_amount   = round( $gross - $net, 2 );
 			$line->vat_category = $group['category'];
 			$line->vat_rate     = $group['rate'];
 			$lines[]            = $line;

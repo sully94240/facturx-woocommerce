@@ -122,6 +122,41 @@ class Fixtures {
 	}
 
 	/**
+	 * Facture dont la TVA a été arrondie ligne par ligne (cas WooCommerce).
+	 *
+	 * @return Invoice
+	 */
+	public static function rounded_by_line_invoice() {
+		$invoice                       = self::b2b_invoice();
+		$invoice->number               = 'F-2027-00043';
+		$invoice->lines[0]->vat_amount = 15.0;
+		$invoice->lines[1]->vat_amount = 1.30;
+		$invoice->lines[2]->vat_amount = 1.66;
+		return $invoice;
+	}
+
+	/**
+	 * Livraison intracommunautaire de biens à un professionnel allemand.
+	 *
+	 * @return Invoice
+	 */
+	public static function intra_community_invoice() {
+		$invoice                    = self::b2b_invoice();
+		$invoice->number            = 'F-2027-00044';
+		$invoice->buyer->name       = 'Bäckerei Schmidt GmbH';
+		$invoice->buyer->siren      = '';
+		$invoice->buyer->vat_number = 'DE123456789';
+		$invoice->buyer->postcode   = '10115';
+		$invoice->buyer->city       = 'Berlin';
+		$invoice->buyer->country    = 'DE';
+		foreach ( $invoice->lines as $line ) {
+			$line->vat_category = 'K';
+			$line->vat_rate     = 0.0;
+		}
+		return $invoice;
+	}
+
+	/**
 	 * Avoir partiel sur la facture B2B.
 	 *
 	 * @return Invoice

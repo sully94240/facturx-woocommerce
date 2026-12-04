@@ -35,11 +35,11 @@ vendor/bin/phpunit
 bin/build-zip.sh           # archive à installer dans WordPress
 ```
 
-Les tests valident trois factures types (B2B à deux taux, micro-entreprise en franchise, avoir) contre le XSD **et** le schematron officiel EN 16931 (aucune erreur).
+Les tests valident cinq factures types (B2B à deux taux, micro-entreprise en franchise, avoir, TVA arrondie ligne par ligne, livraison intracommunautaire) contre le XSD **et** le schematron officiel EN 16931 (aucune erreur).
 
 ## Limites connues et points à vérifier
 
-- **Pas encore testé dans un vrai WooCommerce.** Le cœur est testé ; la couche WordPress a été relue mais pas exécutée. Prochaine étape : l'installer sur un site de test.
+- **Testé sur WordPress 6.9 + WooCommerce 10.3** (stockage des commandes classique et HPOS) : commandes B2B et B2C, virement en attente puis émission manuelle, avoirs par article et par montant, client allemand (autoliquidation), client américain (export), micro-entreprise. Les 8 factures produites passent le schematron EN 16931 sans erreur. Pas encore testé : le paiement en blocs dans un vrai navigateur, ni un site en production.
 - **Pas de transmission à une Plateforme Agréée** ni d'e-reporting B2C pour l'instant : c'est la future version payante.
 - Règles françaises BR-FR non vérifiées automatiquement (seules les règles EN 16931 le sont). À confirmer avec la spécification XP Z12-012 :
   - codes BT-23 B2/S2/M2 pour une commande payée en ligne ;

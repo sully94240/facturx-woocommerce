@@ -214,6 +214,22 @@ class CiiXmlBuilder {
 	}
 
 	/**
+	 * Indique si une ligne relève de la catégorie de TVA donnée.
+	 *
+	 * @param Invoice $invoice  Facture.
+	 * @param string  $category Catégorie (S, K, E...).
+	 * @return bool
+	 */
+	private function has_category( Invoice $invoice, $category ) {
+		foreach ( $invoice->lines as $line ) {
+			if ( $category === $line->vat_category ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Livraison (BG-13).
 	 *
 	 * @param \DOMElement $transaction Transaction.
@@ -221,25 +237,30 @@ class CiiXmlBuilder {
 	 */
 	private function delivery( \DOMElement $transaction, Invoice $invoice ) {
 		$delivery = $this->ram( $transaction, 'ApplicableHeaderTradeDelivery' );
-		if ( $invoice->ship_to ) {
+		$party    = $invoice->ship_to;
+		// Livraison intracommunautaire : le pays de livraison est obligatoire (BR-IC-12).
+		if ( ! $party && $this->has_category( $invoice, 'K' ) ) {
+			$party = $invoice->buyer;
+		}
+		if ( $party ) {
 			$ship_to = $this->ram( $delivery, 'ShipToTradeParty' );
-			if ( '' !== $invoice->ship_to->name ) {
-				$this->ram( $ship_to, 'Name', $invoice->ship_to->name );
+			if ( '' !== $party->name ) {
+				$this->ram( $ship_to, 'Name', $party->name );
 			}
 			$address = $this->ram( $ship_to, 'PostalTradeAddress' );
-			if ( '' !== $invoice->ship_to->postcode ) {
-				$this->ram( $address, 'PostcodeCode', $invoice->ship_to->postcode );
+			if ( '' !== $party->postcode ) {
+				$this->ram( $address, 'PostcodeCode', $party->postcode );
 			}
-			if ( '' !== $invoice->ship_to->address_line1 ) {
-				$this->ram( $address, 'LineOne', $invoice->ship_to->address_line1 );
+			if ( '' !== $party->address_line1 ) {
+				$this->ram( $address, 'LineOne', $party->address_line1 );
 			}
-			if ( '' !== $invoice->ship_to->address_line2 ) {
-				$this->ram( $address, 'LineTwo', $invoice->ship_to->address_line2 );
+			if ( '' !== $party->address_line2 ) {
+				$this->ram( $address, 'LineTwo', $party->address_line2 );
 			}
-			if ( '' !== $invoice->ship_to->city ) {
-				$this->ram( $address, 'CityName', $invoice->ship_to->city );
+			if ( '' !== $party->city ) {
+				$this->ram( $address, 'CityName', $party->city );
 			}
-			$this->ram( $address, 'CountryID', $invoice->ship_to->country ? $invoice->ship_to->country : 'FR' );
+			$this->ram( $address, 'CountryID', $party->country ? $party->country : 'FR' );
 		}
 		if ( $invoice->delivery_date ) {
 			$event = $this->ram( $delivery, 'ActualDeliverySupplyChainEvent' );

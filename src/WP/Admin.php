@@ -76,7 +76,8 @@ class Admin {
 			echo '<p style="color:#b32d2e">' . esc_html( $error ) . '</p>';
 		}
 
-		if ( ! $order->get_meta( Invoicer::META_NUMBER ) && $order->is_paid() ) {
+		// « En attente » : virement ou chèque à recevoir, la facture peut partir avant le paiement.
+		if ( ! $order->get_meta( Invoicer::META_NUMBER ) && ( $order->is_paid() || $order->has_status( 'on-hold' ) ) ) {
 			$url = wp_nonce_url(
 				add_query_arg(
 					array(

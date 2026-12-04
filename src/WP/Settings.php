@@ -148,10 +148,14 @@ class Settings {
 				return ! isset( $field['id'] ) || 0 !== strpos( $field['id'], 'fxwc_next_' );
 			}
 		);
+		$previous_siren = $this->get( 'fxwc_seller_siren' );
+		$previous_vat   = $this->get( 'fxwc_seller_vat' );
 		woocommerce_update_options( $fields );
 
 		$siren = Identifiers::siren_from( $this->get( 'fxwc_seller_siren' ) );
 		if ( '' !== $this->get( 'fxwc_seller_siren' ) && '' === $siren ) {
+			// Une saisie invalide ne remplace pas l'identifiant déjà enregistré.
+			update_option( 'fxwc_seller_siren', $previous_siren );
 			\WC_Admin_Settings::add_error( __( 'Le SIREN saisi est invalide (9 chiffres, clé de contrôle).', 'facturx-woocommerce' ) );
 		} elseif ( '' !== $siren ) {
 			update_option( 'fxwc_seller_siren', $siren );
@@ -159,6 +163,7 @@ class Settings {
 
 		$vat = Identifiers::normalize( $this->get( 'fxwc_seller_vat' ) );
 		if ( '' !== $vat && ! Identifiers::is_valid_vat( $vat ) ) {
+			update_option( 'fxwc_seller_vat', $previous_vat );
 			\WC_Admin_Settings::add_error( __( 'Le numéro de TVA intracommunautaire saisi est invalide.', 'facturx-woocommerce' ) );
 		} else {
 			update_option( 'fxwc_seller_vat', $vat );
