@@ -10,6 +10,7 @@ namespace FacturXWC\Core;
 defined( 'ABSPATH' ) || exit;
 
 use Atgp\FacturX\Utils\ProfileHandler;
+use Atgp\FacturX\Reader;
 use Atgp\FacturX\Writer;
 
 /**
@@ -53,6 +54,16 @@ class FacturXGenerator {
 	 * @param Invoice $invoice Facture.
 	 * @return string Contenu binaire du PDF/A-3 avec le XML embarqué.
 	 */
+	/**
+	 * Extrait le XML Factur-X d'un PDF.
+	 *
+	 * @param string $pdf Contenu binaire du PDF.
+	 * @return string
+	 */
+	public static function extract_xml( $pdf ) {
+		return ( new Reader() )->extractXML( $pdf );
+	}
+
 	/**
 	 * Personnalisation du PDF : logo, couleur, pied de page.
 	 *

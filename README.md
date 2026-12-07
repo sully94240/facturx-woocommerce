@@ -15,6 +15,17 @@ Plugin WordPress qui émet des factures et avoirs électroniques **Factur-X (pro
 - Encadré dans l'écran de commande, téléchargement sécurisé (gestionnaire ou client propriétaire), pièce jointe aux e-mails.
 - Compatible HPOS.
 
+## Extension Pro (dossier `pro/`)
+
+Plugin séparé, vendu à part, qui s'appuie sur le plugin gratuit (`Requires Plugins`) :
+
+- **Export comptable** : WooCommerce > Export comptable, un ZIP par mois avec les PDF Factur-X et un journal des ventes CSV (ventilation par taux, avoirs en négatif, format Excel français).
+- **Envoi mensuel au comptable** : le 1er du mois, l'archive du mois précédent part par e-mail (copie à l'administrateur).
+- **Présentation** : logo, couleur et texte en bas des factures (filtre `fxwc_pdf_style` du plugin gratuit).
+- **Rattrapage** : action groupée « Émettre les factures Factur-X » dans la liste des commandes, dans l'ordre chronologique.
+
+`bin/build-pro-zip.sh` produit l'archive. La gestion des licences (Freemius) reste à brancher.
+
 ## Structure
 
 ```

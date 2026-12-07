@@ -372,6 +372,11 @@ class Settings {
 				$fields[ $k ]['css'] = 'textarea' === $field['type'] ? 'width:100%;max-width:560px;height:4.5em' : 'width:100%;max-width:560px';
 			}
 		}
-		return $fields;
+		/**
+		 * Filtre les champs de l'onglet Factur-X (utilisé par les extensions).
+		 *
+		 * @param array $fields Champs au format WooCommerce.
+		 */
+		return apply_filters( 'fxwc_settings_fields', $fields );
 	}
 }

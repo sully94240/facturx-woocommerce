@@ -44,7 +44,7 @@ class Fixtures {
 		$buyer                = new Party();
 		$buyer->name          = 'Boulangerie Martin';
 		$buyer->siren         = '542051180';
-		$buyer->vat_number    = 'FR40542051180';
+		$buyer->vat_number    = 'FR59542051180';
 		$buyer->address_line1 = '3 place du Marché';
 		$buyer->postcode      = '69002';
 		$buyer->city          = 'Lyon';
