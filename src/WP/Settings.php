@@ -208,7 +208,7 @@ class Settings {
 	 */
 	private function fields() {
 		$d = self::defaults();
-		return array(
+		$fields = array(
 			array(
 				'title' => __( 'Vendeur', 'facturx-woocommerce' ),
 				'type'  => 'title',
@@ -366,5 +366,12 @@ class Settings {
 				'id'   => 'fxwc_invoice_section',
 			),
 		);
+		// Champs assez larges pour lire les mentions sans faire défiler.
+		foreach ( $fields as $k => $field ) {
+			if ( isset( $field['type'] ) && in_array( $field['type'], array( 'text', 'email', 'textarea' ), true ) && ! isset( $field['css'] ) && 0 !== strpos( $field['id'], 'fxwc_next_' ) ) {
+				$fields[ $k ]['css'] = 'textarea' === $field['type'] ? 'width:100%;max-width:560px;height:4.5em' : 'width:100%;max-width:560px';
+			}
+		}
+		return $fields;
 	}
 }

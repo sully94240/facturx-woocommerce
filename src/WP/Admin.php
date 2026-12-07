@@ -68,7 +68,8 @@ class Admin {
 				} else {
 					echo esc_html( $document['number'] ) . ' <em>(' . esc_html__( 'fichier introuvable', 'facturx-woocommerce' ) . ')</em>';
 				}
-				echo ' <small>' . esc_html( $document['date'] ) . '</small></li>';
+				$time = strtotime( $document['date'] );
+				echo ' <span class="description">' . esc_html( $time ? date_i18n( get_option( 'date_format' ), $time ) : $document['date'] ) . '</span></li>';
 			}
 			echo '</ul>';
 		}
