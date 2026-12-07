@@ -164,6 +164,9 @@ class CiiXmlBuilder {
 	private function party( \DOMElement $parent, $tag, Party $party, $is_seller ) {
 		$node = $this->ram( $parent, $tag );
 		$this->ram( $node, 'Name', $party->name );
+		if ( $is_seller && '' !== $party->legal_info ) {
+			$this->ram( $node, 'Description', $party->legal_info );
+		}
 
 		if ( '' !== $party->siren ) {
 			$legal = $this->ram( $node, 'SpecifiedLegalOrganization' );

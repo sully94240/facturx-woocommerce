@@ -50,6 +50,9 @@ class Party {
 	/** @var string */
 	public $phone = '';
 
+	/** @var string Mentions légales : forme juridique, capital, RCS (BT-33). */
+	public $legal_info = '';
+
 	/**
 	 * Indique si la partie est une entreprise identifiée (B2B).
 	 *

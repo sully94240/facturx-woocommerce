@@ -80,6 +80,7 @@ class Settings {
 		$seller->name          = $this->get( 'fxwc_seller_name' ) ? $this->get( 'fxwc_seller_name' ) : get_bloginfo( 'name' );
 		$seller->siren         = Identifiers::siren_from( $this->get( 'fxwc_seller_siren' ) );
 		$seller->vat_number    = Identifiers::normalize( $this->get( 'fxwc_seller_vat' ) );
+		$seller->legal_info    = trim( $this->get( 'fxwc_seller_legal' ) );
 		$seller->email         = $this->get( 'fxwc_seller_email' ) ? $this->get( 'fxwc_seller_email' ) : get_option( 'woocommerce_email_from_address', '' );
 		$seller->address_line1 = (string) get_option( 'woocommerce_store_address', '' );
 		$seller->address_line2 = (string) get_option( 'woocommerce_store_address_2', '' );
@@ -219,6 +220,14 @@ class Settings {
 				'id'          => 'fxwc_seller_name',
 				'type'        => 'text',
 				'placeholder' => get_bloginfo( 'name' ),
+			),
+			array(
+				'title'       => __( 'Forme juridique, capital, RCS', 'facturx-woocommerce' ),
+				'id'          => 'fxwc_seller_legal',
+				'type'        => 'text',
+				'placeholder' => 'SARL au capital de 10 000 € - RCS Paris 732 829 320',
+				'desc'        => __( 'Obligatoire pour une société. Pour une micro-entreprise : « EI » suivi de votre nom.', 'facturx-woocommerce' ),
+				'css'         => 'min-width:400px',
 			),
 			array(
 				'title' => __( 'SIREN', 'facturx-woocommerce' ),

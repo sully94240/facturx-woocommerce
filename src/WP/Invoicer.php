@@ -123,6 +123,7 @@ class Invoicer {
 			}
 
 			$date  = $this->now();
+			$this->apply_pdf_style( $order );
 			$label = (string) $order->get_meta( self::META_RESERVED );
 			if ( '' === $label ) {
 				// Génération d'essai avant de consommer un numéro.
@@ -207,6 +208,7 @@ class Invoicer {
 		}
 		try {
 			$date  = $this->now();
+			$this->apply_pdf_style( $order );
 			$label = (string) $refund->get_meta( self::META_RESERVED );
 			if ( '' === $label ) {
 				$trial = $this->mapper->credit_note( $refund, $order, 'ESSAI', $date, $invoice_number, (string) $order->get_meta( self::META_DATE ) );
@@ -265,6 +267,21 @@ class Invoicer {
 			);
 		}
 		return $documents;
+	}
+
+	/**
+	 * Personnalisation du PDF par une extension.
+	 *
+	 * @param \WC_Order $order Commande.
+	 */
+	private function apply_pdf_style( \WC_Order $order ) {
+		/**
+		 * Filtre la personnalisation du PDF (logo, couleur, pied de page).
+		 *
+		 * @param array     $style Clés logo (chemin PNG/JPEG), color (#rrggbb), footer.
+		 * @param \WC_Order $order Commande.
+		 */
+		$this->generator->set_pdf_style( (array) apply_filters( 'fxwc_pdf_style', array(), $order ) );
 	}
 
 	/**

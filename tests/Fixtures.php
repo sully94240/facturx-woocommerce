@@ -31,6 +31,7 @@ class Fixtures {
 		$seller->city          = 'Paris';
 		$seller->country       = 'FR';
 		$seller->email         = 'contact@atelier-dupont.example';
+		$seller->legal_info    = 'SARL au capital de 10 000 € - RCS Paris 732 829 320';
 		return $seller;
 	}
 

@@ -144,4 +144,25 @@ class CoreTest extends TestCase {
 		$this->assertStringContainsString( '<ram:ID>' . $invoice->number . '</ram:ID>', $embedded );
 		$this->assertStringContainsString( 'urn:cen.eu:en16931:2017', $embedded );
 	}
+
+	public function test_pdf_style_with_logo_color_and_footer() {
+		$logo = tempnam( sys_get_temp_dir(), 'fxwc' ) . '.png';
+		// PNG 1x1 rouge.
+		file_put_contents( $logo, base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC' ) );
+		$generator = new FacturXGenerator();
+		$generator->set_pdf_style(
+			array(
+				'logo'   => $logo,
+				'color'  => '#1a6b3c',
+				'footer' => 'Merci pour votre confiance !',
+			)
+		);
+		$pdf = $generator->generate( Fixtures::b2b_invoice() );
+		$this->assertStringContainsString( '/Subtype /Image', $pdf );
+		$this->assertStringContainsString( 'F-2027-00042', ( new Reader() )->extractXML( $pdf ) );
+
+		// Valeurs invalides ignorées sans erreur.
+		$generator->set_pdf_style( array( 'logo' => '/nexiste/pas.png', 'color' => 'rouge' ) );
+		$this->assertStringStartsWith( '%PDF-1.7', $generator->generate( Fixtures::b2b_invoice() ) );
+	}
 }

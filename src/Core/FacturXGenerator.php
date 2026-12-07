@@ -29,7 +29,7 @@ class FacturXGenerator {
 	 * @param CiiXmlBuilder|null $xml_builder  Générateur XML.
 	 * @param PdfRenderer|null   $pdf_renderer Rendu PDF.
 	 */
-	public function __construct( CiiXmlBuilder $xml_builder = null, PdfRenderer $pdf_renderer = null ) {
+	public function __construct( ?CiiXmlBuilder $xml_builder = null, ?PdfRenderer $pdf_renderer = null ) {
 		$this->xml_builder  = $xml_builder ? $xml_builder : new CiiXmlBuilder();
 		$this->pdf_renderer = $pdf_renderer ? $pdf_renderer : new PdfRenderer();
 	}
@@ -52,6 +52,21 @@ class FacturXGenerator {
 	 *
 	 * @param Invoice $invoice Facture.
 	 * @return string Contenu binaire du PDF/A-3 avec le XML embarqué.
+	 */
+	/**
+	 * Personnalisation du PDF : logo, couleur, pied de page.
+	 *
+	 * @param array{logo?: string, color?: string, footer?: string} $style Style.
+	 */
+	public function set_pdf_style( array $style ) {
+		$this->pdf_renderer->set_style( $style );
+	}
+
+	/**
+	 * Produit le PDF Factur-X complet.
+	 *
+	 * @param Invoice $invoice Facture.
+	 * @return string
 	 */
 	public function generate( Invoice $invoice ) {
 		$xml    = $this->xml( $invoice );
