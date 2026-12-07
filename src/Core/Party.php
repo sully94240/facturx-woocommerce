@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Données d'identification d'un vendeur ou d'un acheteur.
  */

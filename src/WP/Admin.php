@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Affiche les documents émis et permet d'émettre la facture à la main.
  */

@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Range les PDF dans un dossier protégé de wp-content/uploads.
  *

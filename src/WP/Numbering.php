@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Compteurs atomiques stockés dans la table des options.
  *

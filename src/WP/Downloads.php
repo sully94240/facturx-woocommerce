@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Sert les PDF après contrôle des droits (gestionnaire ou client propriétaire).
  */

@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Joint la facture ou l'avoir aux e-mails envoyés au client.
  */

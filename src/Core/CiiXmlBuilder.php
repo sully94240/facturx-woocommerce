@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Transforme une Invoice en XML Cross Industry Invoice.
  */

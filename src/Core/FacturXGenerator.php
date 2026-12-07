@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use Atgp\FacturX\Utils\ProfileHandler;
 use Atgp\FacturX\Writer;
 

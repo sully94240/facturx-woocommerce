@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Facture ou avoir au sens de la norme EN 16931.
  *

@@ -7,6 +7,8 @@
 
 namespace FacturXWC\WP;
 
+defined( 'ABSPATH' ) || exit;
+
 use FacturXWC\Core\Identifiers;
 use FacturXWC\Core\Invoice;
 use FacturXWC\Core\InvoiceLine;

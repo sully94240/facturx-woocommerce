@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Dessine la facture avec FPDF et une police embarquée (exigence PDF/A).
  */

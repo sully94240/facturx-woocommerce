@@ -12,7 +12,7 @@
  * Text Domain:          facturx-woocommerce
  * Domain Path:          /languages
  * WC requires at least: 8.5
- * WC tested up to:      10.3
+ * WC tested up to:      11.3
  *
  * @package FacturXWC
  */

@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Une ligne de facture, montants hors taxes.
  */

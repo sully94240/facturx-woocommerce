@@ -7,6 +7,8 @@
 
 namespace FacturXWC\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * SIREN, SIRET et numéro de TVA intracommunautaire.
  */
