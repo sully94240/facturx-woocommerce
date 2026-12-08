@@ -1,4 +1,4 @@
-# Factur-X pour WooCommerce
+# Facture électronique Factur-X (plugin WooCommerce)
 
 Plugin WordPress qui émet des factures et avoirs électroniques **Factur-X (profil EN 16931)** pour les boutiques WooCommerce françaises, en vue de l'obligation d'émission du 1er septembre 2027 pour les PME, TPE et micro-entreprises.
 
@@ -15,10 +15,21 @@ Plugin WordPress qui émet des factures et avoirs électroniques **Factur-X (pro
 - Encadré dans l'écran de commande, téléchargement sécurisé (gestionnaire ou client propriétaire), pièce jointe aux e-mails.
 - Compatible HPOS.
 
+## Extension Pro (dossier `pro/`)
+
+Plugin séparé, vendu à part, qui s'appuie sur le plugin gratuit (`Requires Plugins`) :
+
+- **Export comptable** : WooCommerce > Export comptable, un ZIP par mois avec les PDF Factur-X et un journal des ventes CSV (ventilation par taux, avoirs en négatif, format Excel français).
+- **Envoi mensuel au comptable** : le 1er du mois, l'archive du mois précédent part par e-mail (copie à l'administrateur).
+- **Présentation** : logo, couleur et texte en bas des factures (filtre `fxwc_pdf_style` du plugin gratuit).
+- **Rattrapage** : action groupée « Émettre les factures Factur-X » dans la liste des commandes, dans l'ordre chronologique.
+
+`bin/build-pro-zip.sh` produit l'archive. La gestion des licences (Freemius) reste à brancher.
+
 ## Structure
 
 ```
-facturx-woocommerce.php   amorçage du plugin
+facture-electronique-factur-x.php   amorçage du plugin
 src/Core/                 modèle de facture, XML CII, PDF, identifiants (sans WordPress, testé)
 src/WP/                   réglages, paiement, numérotation, émission, téléchargements, e-mails
 tests/                    tests PHPUnit du cœur
@@ -32,18 +43,18 @@ bin/build-zip.sh          construit l'archive installable dans build/
 composer install
 bin/fetch-validator.sh     # nécessite Java, pour les tests des règles métier EN 16931
 vendor/bin/phpunit
-bin/build-zip.sh           # archive à installer dans WordPress
+PHP_SCOPER=chemin/vers/php-scoper bin/build-zip.sh   # archive à installer dans WordPress
 ```
 
-Les tests valident trois factures types (B2B à deux taux, micro-entreprise en franchise, avoir) contre le XSD **et** le schematron officiel EN 16931 (aucune erreur).
+Les tests valident cinq factures types (B2B à deux taux, micro-entreprise en franchise, avoir, TVA arrondie ligne par ligne, livraison intracommunautaire) contre le XSD **et** le schematron officiel EN 16931 (aucune erreur).
 
 ## Limites connues et points à vérifier
 
-- **Pas encore testé dans un vrai WooCommerce.** Le cœur est testé ; la couche WordPress a été relue mais pas exécutée. Prochaine étape : l'installer sur un site de test.
+- **Testé sur WordPress 7.1 + WooCommerce 11.3 (et avant sur 6.9 + 10.3)** (stockage des commandes classique et HPOS) : commandes B2B et B2C, virement en attente puis émission manuelle, avoirs par article et par montant, client allemand (autoliquidation), client américain (export), micro-entreprise. Les 8 factures produites passent le schematron EN 16931 sans erreur. Pas encore testé : le paiement en blocs dans un vrai navigateur, ni un site en production.
 - **Pas de transmission à une Plateforme Agréée** ni d'e-reporting B2C pour l'instant : c'est la future version payante.
 - Règles françaises BR-FR non vérifiées automatiquement (seules les règles EN 16931 le sont). À confirmer avec la spécification XP Z12-012 :
   - codes BT-23 B2/S2/M2 pour une commande payée en ligne ;
   - SIREN déclaré en BT-32 (schéma FC) pour un vendeur en franchise sans n° de TVA ;
   - présence des notes PMD/PMT/AAB sur les factures aux particuliers.
 - Taxes composées (plusieurs taux sur une même ligne) : seul le premier taux est retenu.
-- Les dépendances Composer ne sont pas encore préfixées (php-scoper) : à faire avant une publication sur WordPress.org pour éviter les conflits avec d'autres plugins.
+- L'archive (`bin/build-zip.sh`) préfixe les bibliothèques avec php-scoper (`FacturXWC\Vendor\…`) : testé avec un autre FPDF, FPDI et PdfParser déjà chargés par un autre plugin.

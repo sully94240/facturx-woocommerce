@@ -1,0 +1,32 @@
+{
+    "name": "sully94240/facturx-woocommerce",
+    "description": "Factures électroniques Factur-X (EN 16931) pour WooCommerce, conformes à la réforme française 2026-2027.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "atgp/factur-x": "^3.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "FacturXWC\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "FacturXWC\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "7.4.33"
+        }
+    }
+}
