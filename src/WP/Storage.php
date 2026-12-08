@@ -57,10 +57,10 @@ class Storage {
 		$path     = self::base_dir() . $relative;
 		wp_mkdir_p( dirname( $path ) );
 		if ( file_exists( $path ) && ! $replace ) {
-			throw new \RuntimeException( 'Le fichier existe déjà, une facture émise ne peut pas être écrasée : ' . $relative );
+			throw new \RuntimeException( esc_html( 'Le fichier existe déjà, une facture émise ne peut pas être écrasée : ' . $relative ) );
 		}
 		if ( false === file_put_contents( $path, $content ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
-			throw new \RuntimeException( 'Impossible d\'écrire la facture : ' . $relative );
+			throw new \RuntimeException( esc_html( 'Impossible d\'écrire la facture : ' . $relative ) );
 		}
 		return $relative;
 	}

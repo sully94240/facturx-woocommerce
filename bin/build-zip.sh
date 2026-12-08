@@ -16,7 +16,12 @@ composer install --no-dev --prefer-dist --no-interaction --quiet --working-dir="
 FXWC_VENDOR="$TMP/vendor" "$SCOPER" add-prefix --config="$ROOT/bin/scoper.inc.php" \
 	--output-dir="$OUT/lib" --working-dir="$TMP/vendor" --force --quiet
 cp -r "$TMP/vendor/symfony" "$OUT/lib/symfony"
-find "$OUT/lib" -type d \( -name .git -o -name tests -o -name Tests -o -name doc -o -name samples -o -name dev-tools \) -prune -exec rm -rf {} +
+# Fichiers de développement des bibliothèques : refusés par WordPress.org.
+find "$OUT/lib" -type d \( -name .git -o -name tests -o -name Tests -o -name local-tests -o -name scratches -o -name tutorial -o -name makefont -o -name doc -o -name docs -o -name samples -o -name dev-tools \) -prune -exec rm -rf {} +
+find "$OUT/lib" -type f \( -name 'phpunit*' -o -name 'phpstan*' -o -name 'psalm*' -o -name '*.neon' -o -name 'Makefile' -o -name '*.sh' -o -name 'composer.json' -o -name 'composer.lock' \) -delete
+find "$OUT/lib" -name '.*' -prune -exec rm -rf {} +
+# Protection contre l'accès direct à chaque fichier PHP des bibliothèques.
+find "$OUT/lib" -name '*.php' -print0 | xargs -0 php "$ROOT/bin/add-abspath-guard.php"
 
 cp -r "$ROOT/facture-electronique-factur-x.php" "$ROOT/readme.txt" "$ROOT/src" "$ROOT/assets" "$ROOT/languages" "$OUT/"
 # Le code du plugin utilise les noms préfixés.
@@ -35,7 +40,8 @@ cat > "$OUT/composer.json" <<'JSON'
 }
 JSON
 composer dump-autoload --classmap-authoritative --no-interaction --quiet --working-dir="$OUT"
-rm "$OUT/composer.json"
+find "$OUT/vendor" -name '*.php' -print0 | xargs -0 php "$ROOT/bin/add-abspath-guard.php"
 rm -rf "$TMP"
+find "$OUT" -name '.*' -prune -exec rm -rf {} +
 cd "$ROOT/build" && zip -qr facture-electronique-factur-x.zip facture-electronique-factur-x
 echo "Archive : $ROOT/build/facture-electronique-factur-x.zip"
