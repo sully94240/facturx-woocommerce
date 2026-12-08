@@ -39,6 +39,9 @@ add_action(
 	}
 );
 
+// Freemius doit être chargé tôt pour gérer l'activation de la licence.
+FacturXWCPro\License::fs();
+
 register_activation_hook( __FILE__, array( 'FacturXWCPro\\Monthly', 'schedule' ) );
 register_deactivation_hook( __FILE__, array( 'FacturXWCPro\\Monthly', 'unschedule' ) );
 
@@ -46,6 +49,9 @@ add_action(
 	'plugins_loaded',
 	static function () {
 		if ( ! class_exists( 'FacturXWC\\WP\\Plugin' ) ) {
+			return;
+		}
+		if ( ! FacturXWCPro\License::active() ) {
 			return;
 		}
 		( new FacturXWCPro\Branding() )->register();
