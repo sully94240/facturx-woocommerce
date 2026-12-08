@@ -18,6 +18,9 @@ use FacturXWC\Core\Party;
  */
 class Settings {
 
+	/** Page d'achat de l'extension Pro. */
+	const PRO_URL = 'https://checkout.freemius.com/plugin/47965/plan/84513/';
+
 	const TAB = 'facturx';
 
 	/**
@@ -371,6 +374,19 @@ class Settings {
 			if ( isset( $field['type'] ) && in_array( $field['type'], array( 'text', 'email', 'textarea' ), true ) && ! isset( $field['css'] ) && 0 !== strpos( $field['id'], 'fxwc_next_' ) ) {
 				$fields[ $k ]['css'] = 'textarea' === $field['type'] ? 'width:100%;max-width:560px;height:4.5em' : 'width:100%;max-width:560px';
 			}
+		}
+		if ( ! class_exists( 'FacturXWCPro\\License' ) ) {
+			$fields[] = array(
+				'title' => __( 'Version Pro', 'facturx-woocommerce' ),
+				'type'  => 'title',
+				/* translators: %s: lien vers la page d'achat */
+				'desc'  => sprintf( __( 'Export du mois pour votre comptable (PDF + journal des ventes), envoi automatique le 1er du mois, logo et couleur sur les factures, factures des anciennes commandes. 14 jours d\'essai gratuit. %s', 'facturx-woocommerce' ), '<a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir la version Pro', 'facturx-woocommerce' ) . '</a>' ),
+				'id'    => 'fxwc_pro_section',
+			);
+			$fields[] = array(
+				'type' => 'sectionend',
+				'id'   => 'fxwc_pro_section',
+			);
 		}
 		/**
 		 * Filtre les champs de l'onglet Factur-X (utilisé par les extensions).

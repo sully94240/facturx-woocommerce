@@ -120,6 +120,9 @@ class Admin {
 	 */
 	public function action_links( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . Settings::TAB ) ) . '">' . esc_html__( 'Réglages', 'facturx-woocommerce' ) . '</a>' );
+		if ( ! class_exists( 'FacturXWCPro\\License' ) ) {
+			$links[] = '<a href="' . esc_url( Settings::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Version Pro', 'facturx-woocommerce' ) . '</a>';
+		}
 		return $links;
 	}
 }
