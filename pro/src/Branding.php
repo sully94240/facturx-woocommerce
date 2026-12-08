@@ -30,30 +30,30 @@ class Branding {
 	 */
 	public function fields( $fields ) {
 		$fields[] = array(
-			'title' => __( 'Présentation des factures', 'facturx-woocommerce-pro' ),
+			'title' => __( 'Présentation des factures', 'facture-electronique-factur-x-pro' ),
 			'type'  => 'title',
 			'id'    => 'fxwcp_branding_section',
 		);
 		$fields[] = array(
-			'title'       => __( 'Logo', 'facturx-woocommerce-pro' ),
+			'title'       => __( 'Logo', 'facture-electronique-factur-x-pro' ),
 			'id'          => 'fxwcp_logo_url',
 			'type'        => 'text',
 			'placeholder' => 'https://…/wp-content/uploads/logo.png',
-			'desc'        => __( 'Adresse d\'une image PNG ou JPEG de votre médiathèque. Elle est imprimée sur 16 mm de haut.', 'facturx-woocommerce-pro' ),
+			'desc'        => __( 'Adresse d\'une image PNG ou JPEG de votre médiathèque. Elle est imprimée sur 16 mm de haut.', 'facture-electronique-factur-x-pro' ),
 			'css'         => 'width:100%;max-width:560px',
 		);
 		$fields[] = array(
-			'title'   => __( 'Couleur', 'facturx-woocommerce-pro' ),
+			'title'   => __( 'Couleur', 'facture-electronique-factur-x-pro' ),
 			'id'      => 'fxwcp_color',
 			'type'    => 'color',
 			'default' => '',
-			'desc'    => __( 'Titre et en-tête du tableau. Laissez vide pour du noir et gris.', 'facturx-woocommerce-pro' ),
+			'desc'    => __( 'Titre et en-tête du tableau. Laissez vide pour du noir et gris.', 'facture-electronique-factur-x-pro' ),
 		);
 		$fields[] = array(
-			'title' => __( 'Texte en bas de facture', 'facturx-woocommerce-pro' ),
+			'title' => __( 'Texte en bas de facture', 'facture-electronique-factur-x-pro' ),
 			'id'    => 'fxwcp_footer',
 			'type'  => 'text',
-			'desc'  => __( 'Par exemple : « Merci de votre commande ! » ou vos horaires.', 'facturx-woocommerce-pro' ),
+			'desc'  => __( 'Par exemple : « Merci de votre commande ! » ou vos horaires.', 'facture-electronique-factur-x-pro' ),
 			'css'   => 'width:100%;max-width:560px',
 		);
 		$fields[] = array(

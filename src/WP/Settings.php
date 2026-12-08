@@ -105,13 +105,13 @@ class Settings {
 	public function missing_requirements() {
 		$problems = array();
 		if ( '' === Identifiers::siren_from( $this->get( 'fxwc_seller_siren' ) ) ) {
-			$problems[] = __( 'SIREN du vendeur manquant ou invalide.', 'facturx-woocommerce' );
+			$problems[] = __( 'SIREN du vendeur manquant ou invalide.', 'facture-electronique-factur-x' );
 		}
 		if ( ! $this->enabled( 'fxwc_vat_franchise' ) && ! Identifiers::is_valid_vat( $this->get( 'fxwc_seller_vat' ) ) ) {
-			$problems[] = __( 'Numéro de TVA intracommunautaire du vendeur manquant ou invalide.', 'facturx-woocommerce' );
+			$problems[] = __( 'Numéro de TVA intracommunautaire du vendeur manquant ou invalide.', 'facture-electronique-factur-x' );
 		}
 		if ( '' === (string) get_option( 'woocommerce_store_address', '' ) || '' === (string) get_option( 'woocommerce_store_postcode', '' ) ) {
-			$problems[] = __( 'Adresse de la boutique incomplète (WooCommerce > Réglages > Général).', 'facturx-woocommerce' );
+			$problems[] = __( 'Adresse de la boutique incomplète (WooCommerce > Réglages > Général).', 'facture-electronique-factur-x' );
 		}
 		return $problems;
 	}
@@ -133,7 +133,7 @@ class Settings {
 	 * @return array
 	 */
 	public function add_tab( $tabs ) {
-		$tabs[ self::TAB ] = __( 'Factur-X', 'facturx-woocommerce' );
+		$tabs[ self::TAB ] = __( 'Factur-X', 'facture-electronique-factur-x' );
 		return $tabs;
 	}
 
@@ -162,7 +162,7 @@ class Settings {
 		if ( '' !== $this->get( 'fxwc_seller_siren' ) && '' === $siren ) {
 			// Une saisie invalide ne remplace pas l'identifiant déjà enregistré.
 			update_option( 'fxwc_seller_siren', $previous_siren );
-			\WC_Admin_Settings::add_error( __( 'Le SIREN saisi est invalide (9 chiffres, clé de contrôle).', 'facturx-woocommerce' ) );
+			\WC_Admin_Settings::add_error( __( 'Le SIREN saisi est invalide (9 chiffres, clé de contrôle).', 'facture-electronique-factur-x' ) );
 		} elseif ( '' !== $siren ) {
 			update_option( 'fxwc_seller_siren', $siren );
 		}
@@ -170,7 +170,7 @@ class Settings {
 		$vat = Identifiers::normalize( $this->get( 'fxwc_seller_vat' ) );
 		if ( '' !== $vat && ! Identifiers::is_valid_vat( $vat ) ) {
 			update_option( 'fxwc_seller_vat', $previous_vat );
-			\WC_Admin_Settings::add_error( __( 'Le numéro de TVA intracommunautaire saisi est invalide.', 'facturx-woocommerce' ) );
+			\WC_Admin_Settings::add_error( __( 'Le numéro de TVA intracommunautaire saisi est invalide.', 'facture-electronique-factur-x' ) );
 		} else {
 			update_option( 'fxwc_seller_vat', $vat );
 		}
@@ -181,7 +181,7 @@ class Settings {
 			if ( isset( $_POST[ $field ] ) && '' !== $_POST[ $field ] ) {
 				$requested = absint( wp_unslash( $_POST[ $field ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 				if ( ! Numbering::set_next( $sequence, $requested ) ) {
-					\WC_Admin_Settings::add_error( __( 'Le prochain numéro ne peut pas revenir en arrière : la numérotation doit rester continue.', 'facturx-woocommerce' ) );
+					\WC_Admin_Settings::add_error( __( 'Le prochain numéro ne peut pas revenir en arrière : la numérotation doit rester continue.', 'facture-electronique-factur-x' ) );
 				}
 			}
 		}
@@ -199,9 +199,9 @@ class Settings {
 			return;
 		}
 		$url = admin_url( 'admin.php?page=wc-settings&tab=' . self::TAB );
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Factur-X pour WooCommerce', 'facturx-woocommerce' ) . '</strong> : ';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Facture électronique Factur-X', 'facture-electronique-factur-x' ) . '</strong> : ';
 		echo esc_html( implode( ' ', $problems ) );
-		echo ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Compléter les réglages', 'facturx-woocommerce' ) . '</a></p></div>';
+		echo ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Compléter les réglages', 'facture-electronique-factur-x' ) . '</a></p></div>';
 	}
 
 	/**
@@ -213,153 +213,153 @@ class Settings {
 		$d = self::defaults();
 		$fields = array(
 			array(
-				'title' => __( 'Vendeur', 'facturx-woocommerce' ),
+				'title' => __( 'Vendeur', 'facture-electronique-factur-x' ),
 				'type'  => 'title',
-				'desc'  => __( 'L\'adresse est celle de la boutique (WooCommerce > Réglages > Général).', 'facturx-woocommerce' ),
+				'desc'  => __( 'L\'adresse est celle de la boutique (WooCommerce > Réglages > Général).', 'facture-electronique-factur-x' ),
 				'id'    => 'fxwc_seller_section',
 			),
 			array(
-				'title'       => __( 'Raison sociale', 'facturx-woocommerce' ),
+				'title'       => __( 'Raison sociale', 'facture-electronique-factur-x' ),
 				'id'          => 'fxwc_seller_name',
 				'type'        => 'text',
 				'placeholder' => get_bloginfo( 'name' ),
 			),
 			array(
-				'title'       => __( 'Forme juridique, capital, RCS', 'facturx-woocommerce' ),
+				'title'       => __( 'Forme juridique, capital, RCS', 'facture-electronique-factur-x' ),
 				'id'          => 'fxwc_seller_legal',
 				'type'        => 'text',
 				'placeholder' => 'SARL au capital de 10 000 € - RCS Paris 732 829 320',
-				'desc'        => __( 'Obligatoire pour une société. Pour une micro-entreprise : « EI » suivi de votre nom.', 'facturx-woocommerce' ),
+				'desc'        => __( 'Obligatoire pour une société. Pour une micro-entreprise : « EI » suivi de votre nom.', 'facture-electronique-factur-x' ),
 				'css'         => 'min-width:400px',
 			),
 			array(
-				'title' => __( 'SIREN', 'facturx-woocommerce' ),
+				'title' => __( 'SIREN', 'facture-electronique-factur-x' ),
 				'id'    => 'fxwc_seller_siren',
 				'type'  => 'text',
-				'desc'  => __( '9 chiffres. Un SIRET est accepté et converti.', 'facturx-woocommerce' ),
+				'desc'  => __( '9 chiffres. Un SIRET est accepté et converti.', 'facture-electronique-factur-x' ),
 			),
 			array(
-				'title' => __( 'N° de TVA intracommunautaire', 'facturx-woocommerce' ),
+				'title' => __( 'N° de TVA intracommunautaire', 'facture-electronique-factur-x' ),
 				'id'    => 'fxwc_seller_vat',
 				'type'  => 'text',
 			),
 			array(
-				'title'   => __( 'Franchise en base de TVA', 'facturx-woocommerce' ),
+				'title'   => __( 'Franchise en base de TVA', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_vat_franchise',
 				'type'    => 'checkbox',
 				'default' => $d['fxwc_vat_franchise'],
-				'desc'    => __( 'Je ne facture pas la TVA (micro-entreprise en franchise).', 'facturx-woocommerce' ),
+				'desc'    => __( 'Je ne facture pas la TVA (micro-entreprise en franchise).', 'facture-electronique-factur-x' ),
 			),
 			array(
-				'title'   => __( 'Mention de franchise', 'facturx-woocommerce' ),
+				'title'   => __( 'Mention de franchise', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_franchise_reason',
 				'type'    => 'text',
 				'default' => $d['fxwc_franchise_reason'],
 			),
 			array(
-				'title'   => __( 'E-mail de facturation', 'facturx-woocommerce' ),
+				'title'   => __( 'E-mail de facturation', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_seller_email',
 				'type'    => 'email',
 				'default' => '',
 			),
 			array(
-				'title'   => __( 'Nature des opérations', 'facturx-woocommerce' ),
+				'title'   => __( 'Nature des opérations', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_nature',
 				'type'    => 'select',
 				'default' => $d['fxwc_nature'],
 				'options' => array(
-					Invoice::NATURE_GOODS    => __( 'Livraisons de biens', 'facturx-woocommerce' ),
-					Invoice::NATURE_SERVICES => __( 'Prestations de services', 'facturx-woocommerce' ),
-					Invoice::NATURE_MIXED    => __( 'Mixte', 'facturx-woocommerce' ),
+					Invoice::NATURE_GOODS    => __( 'Livraisons de biens', 'facture-electronique-factur-x' ),
+					Invoice::NATURE_SERVICES => __( 'Prestations de services', 'facture-electronique-factur-x' ),
+					Invoice::NATURE_MIXED    => __( 'Mixte', 'facture-electronique-factur-x' ),
 				),
 			),
 			array(
-				'title' => __( 'IBAN', 'facturx-woocommerce' ),
+				'title' => __( 'IBAN', 'facture-electronique-factur-x' ),
 				'id'    => 'fxwc_iban',
 				'type'  => 'text',
-				'desc'  => __( 'Affiché pour les commandes payées par virement.', 'facturx-woocommerce' ),
+				'desc'  => __( 'Affiché pour les commandes payées par virement.', 'facture-electronique-factur-x' ),
 			),
 			array(
 				'type' => 'sectionend',
 				'id'   => 'fxwc_seller_section',
 			),
 			array(
-				'title' => __( 'Factures', 'facturx-woocommerce' ),
+				'title' => __( 'Factures', 'facture-electronique-factur-x' ),
 				'type'  => 'title',
 				'id'    => 'fxwc_invoice_section',
 			),
 			array(
-				'title'   => __( 'Émettre la facture quand la commande passe à', 'facturx-woocommerce' ),
+				'title'   => __( 'Émettre la facture quand la commande passe à', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_trigger_status',
 				'type'    => 'select',
 				'default' => $d['fxwc_trigger_status'],
 				'options' => array(
-					'processing' => __( 'En cours', 'facturx-woocommerce' ),
-					'completed'  => __( 'Terminée', 'facturx-woocommerce' ),
+					'processing' => __( 'En cours', 'facture-electronique-factur-x' ),
+					'completed'  => __( 'Terminée', 'facture-electronique-factur-x' ),
 				),
 			),
 			array(
-				'title'   => __( 'Préfixe des factures', 'facturx-woocommerce' ),
+				'title'   => __( 'Préfixe des factures', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_invoice_prefix',
 				'type'    => 'text',
 				'default' => $d['fxwc_invoice_prefix'],
-				'desc'    => __( '{Y} est remplacé par l\'année.', 'facturx-woocommerce' ),
+				'desc'    => __( '{Y} est remplacé par l\'année.', 'facture-electronique-factur-x' ),
 			),
 			array(
-				'title'   => __( 'Préfixe des avoirs', 'facturx-woocommerce' ),
+				'title'   => __( 'Préfixe des avoirs', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_credit_prefix',
 				'type'    => 'text',
 				'default' => $d['fxwc_credit_prefix'],
 			),
 			array(
-				'title'             => __( 'Prochain numéro de facture', 'facturx-woocommerce' ),
+				'title'             => __( 'Prochain numéro de facture', 'facture-electronique-factur-x' ),
 				'id'                => 'fxwc_next_invoice',
 				'type'              => 'number',
 				'value'             => (string) Numbering::peek( 'invoice' ),
-				'desc'              => __( 'Pour reprendre la numérotation d\'un ancien outil. Ne peut qu\'augmenter.', 'facturx-woocommerce' ),
+				'desc'              => __( 'Pour reprendre la numérotation d\'un ancien outil. Ne peut qu\'augmenter.', 'facture-electronique-factur-x' ),
 				'custom_attributes' => array( 'min' => '1' ),
 			),
 			array(
-				'title'             => __( 'Prochain numéro d\'avoir', 'facturx-woocommerce' ),
+				'title'             => __( 'Prochain numéro d\'avoir', 'facture-electronique-factur-x' ),
 				'id'                => 'fxwc_next_credit',
 				'type'              => 'number',
 				'value'             => (string) Numbering::peek( 'credit' ),
 				'custom_attributes' => array( 'min' => '1' ),
 			),
 			array(
-				'title'   => __( 'Joindre aux e-mails', 'facturx-woocommerce' ),
+				'title'   => __( 'Joindre aux e-mails', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_attach_to_emails',
 				'type'    => 'checkbox',
 				'default' => $d['fxwc_attach_to_emails'],
-				'desc'    => __( 'Joindre la facture aux e-mails « commande en cours », « commande terminée » et « remboursement ».', 'facturx-woocommerce' ),
+				'desc'    => __( 'Joindre la facture aux e-mails « commande en cours », « commande terminée » et « remboursement ».', 'facture-electronique-factur-x' ),
 			),
 			array(
-				'title'   => __( 'Champs professionnels au paiement', 'facturx-woocommerce' ),
+				'title'   => __( 'Champs professionnels au paiement', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_checkout_fields',
 				'type'    => 'checkbox',
 				'default' => $d['fxwc_checkout_fields'],
-				'desc'    => __( 'Ajouter les champs SIREN et n° de TVA (facultatifs) au formulaire de commande.', 'facturx-woocommerce' ),
+				'desc'    => __( 'Ajouter les champs SIREN et n° de TVA (facultatifs) au formulaire de commande.', 'facture-electronique-factur-x' ),
 			),
 			array(
-				'title'   => __( 'Conditions de paiement', 'facturx-woocommerce' ),
+				'title'   => __( 'Conditions de paiement', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_payment_terms',
 				'type'    => 'text',
 				'default' => $d['fxwc_payment_terms'],
 			),
 			array(
-				'title'   => __( 'Mention pénalités de retard', 'facturx-woocommerce' ),
+				'title'   => __( 'Mention pénalités de retard', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_note_pmd',
 				'type'    => 'textarea',
 				'default' => $d['fxwc_note_pmd'],
 			),
 			array(
-				'title'   => __( 'Mention indemnité forfaitaire', 'facturx-woocommerce' ),
+				'title'   => __( 'Mention indemnité forfaitaire', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_note_pmt',
 				'type'    => 'textarea',
 				'default' => $d['fxwc_note_pmt'],
 			),
 			array(
-				'title'   => __( 'Mention escompte', 'facturx-woocommerce' ),
+				'title'   => __( 'Mention escompte', 'facture-electronique-factur-x' ),
 				'id'      => 'fxwc_note_aab',
 				'type'    => 'textarea',
 				'default' => $d['fxwc_note_aab'],
@@ -377,10 +377,10 @@ class Settings {
 		}
 		if ( ! class_exists( 'FacturXWCPro\\License' ) ) {
 			$fields[] = array(
-				'title' => __( 'Version Pro', 'facturx-woocommerce' ),
+				'title' => __( 'Version Pro', 'facture-electronique-factur-x' ),
 				'type'  => 'title',
 				/* translators: %s: lien vers la page d'achat */
-				'desc'  => sprintf( __( 'Export du mois pour votre comptable (PDF + journal des ventes), envoi automatique le 1er du mois, logo et couleur sur les factures, factures des anciennes commandes. 14 jours d\'essai gratuit. %s', 'facturx-woocommerce' ), '<a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir la version Pro', 'facturx-woocommerce' ) . '</a>' ),
+				'desc'  => sprintf( __( 'Export du mois pour votre comptable (PDF + journal des ventes), envoi automatique le 1er du mois, logo et couleur sur les factures, factures des anciennes commandes. 14 jours d\'essai gratuit. %s', 'facture-electronique-factur-x' ), '<a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir la version Pro', 'facture-electronique-factur-x' ) . '</a>' ),
 				'id'    => 'fxwc_pro_section',
 			);
 			$fields[] = array(

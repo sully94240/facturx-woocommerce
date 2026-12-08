@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name:          Factur-X pour WooCommerce - Pro
+ * Plugin Name:          Facture électronique Factur-X - Pro
  * Description:          Export mensuel pour le comptable, logo et couleur sur les factures, émission des factures des anciennes commandes.
  * Version:              0.1.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
- * Requires Plugins:     woocommerce, facturx-woocommerce
+ * Requires Plugins:     woocommerce, facture-electronique-factur-x
  * Author:               sully94240
  * License:              GPL-2.0-or-later
- * Text Domain:          facturx-woocommerce-pro
+ * Text Domain:          facture-electronique-factur-x-pro
  * WC requires at least: 8.5
  * WC tested up to:      11.3
  *

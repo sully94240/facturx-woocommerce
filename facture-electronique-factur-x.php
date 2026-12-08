@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          Factur-X pour WooCommerce
+ * Plugin Name:          Facture électronique Factur-X
  * Description:          Factures et avoirs électroniques au format Factur-X (EN 16931) pour la réforme française de la facturation électronique.
  * Version:              0.1.0
  * Requires at least:    6.4
@@ -9,7 +9,7 @@
  * Author:               sully94240
  * License:              GPL-2.0-or-later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:          facturx-woocommerce
+ * Text Domain:          facture-electronique-factur-x
  * Domain Path:          /languages
  * WC requires at least: 8.5
  * WC tested up to:      11.3
@@ -27,7 +27,7 @@ if ( ! file_exists( FXWC_DIR . 'vendor/autoload.php' ) ) {
 	add_action(
 		'admin_notices',
 		static function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Factur-X pour WooCommerce : dépendances manquantes. Lancez « composer install --no-dev » dans le dossier du plugin.', 'facturx-woocommerce' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Facture électronique Factur-X : dépendances manquantes. Lancez « composer install --no-dev » dans le dossier du plugin.', 'facture-electronique-factur-x' ) . '</p></div>';
 		}
 	);
 	return;

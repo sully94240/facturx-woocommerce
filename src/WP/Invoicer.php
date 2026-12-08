@@ -144,7 +144,7 @@ class Invoicer {
 			$order->save();
 
 			/* translators: %s: numéro de facture */
-			$order->add_order_note( sprintf( __( 'Facture Factur-X %s émise.', 'facturx-woocommerce' ), $label ) );
+			$order->add_order_note( sprintf( __( 'Facture Factur-X %s émise.', 'facture-electronique-factur-x' ), $label ) );
 			$this->note_rounding_gap( $order, $invoice, (float) $order->get_total() );
 			$this->note_untaxed_lines( $order, $invoice );
 
@@ -231,7 +231,7 @@ class Invoicer {
 			$refund->save();
 
 			/* translators: 1: numéro d'avoir, 2: numéro de facture */
-			$order->add_order_note( sprintf( __( 'Avoir Factur-X %1$s émis sur la facture %2$s.', 'facturx-woocommerce' ), $label, $invoice_number ) );
+			$order->add_order_note( sprintf( __( 'Avoir Factur-X %1$s émis sur la facture %2$s.', 'facture-electronique-factur-x' ), $label, $invoice_number ) );
 			$this->note_rounding_gap( $order, $credit, abs( (float) $refund->get_amount() ) );
 
 			do_action( 'fxwc_credit_note_issued', $refund, $order, $label, $this->storage->path( $file ) );
@@ -304,9 +304,9 @@ class Invoicer {
 		$order->update_meta_data( self::META_ERROR, $message );
 		$order->save_meta_data();
 		/* translators: %s: message d'erreur */
-		$order->add_order_note( sprintf( __( 'Factur-X : facture non émise. %s', 'facturx-woocommerce' ), $message ) );
+		$order->add_order_note( sprintf( __( 'Factur-X : facture non émise. %s', 'facture-electronique-factur-x' ), $message ) );
 		if ( function_exists( 'wc_get_logger' ) ) {
-			wc_get_logger()->error( $message, array( 'source' => 'facturx-woocommerce', 'order' => $order->get_id() ) );
+			wc_get_logger()->error( $message, array( 'source' => 'facture-electronique-factur-x', 'order' => $order->get_id() ) );
 		}
 	}
 
@@ -324,10 +324,10 @@ class Invoicer {
 		$gap = round( $invoice->grand_total() - $expected, 2 );
 		if ( abs( $gap ) > 0.05 ) {
 			/* translators: 1: numéro, 2: écart en euros */
-			$order->add_order_note( sprintf( __( 'Factur-X : attention, le total TTC de %1$s diffère de %2$s € de celui de la commande. Vérifiez vos réglages de TVA (franchise en base, taux) avant d\'envoyer la facture ; corrigez ensuite par un avoir si besoin.', 'facturx-woocommerce' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
+			$order->add_order_note( sprintf( __( 'Factur-X : attention, le total TTC de %1$s diffère de %2$s € de celui de la commande. Vérifiez vos réglages de TVA (franchise en base, taux) avant d\'envoyer la facture ; corrigez ensuite par un avoir si besoin.', 'facture-electronique-factur-x' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
 		} elseif ( 0.0 !== $gap ) {
 			/* translators: 1: numéro, 2: écart en euros */
-			$order->add_order_note( sprintf( __( 'Factur-X : le total TTC de %1$s diffère de %2$s € de celui de WooCommerce (arrondi de TVA par taux imposé par la norme).', 'facturx-woocommerce' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
+			$order->add_order_note( sprintf( __( 'Factur-X : le total TTC de %1$s diffère de %2$s € de celui de WooCommerce (arrondi de TVA par taux imposé par la norme).', 'facture-electronique-factur-x' ), $invoice->number, number_format( $gap, 2, ',', ' ' ) ) );
 		}
 	}
 
@@ -342,7 +342,7 @@ class Invoicer {
 		foreach ( $invoice->lines as $line ) {
 			if ( 'Z' === $line->vat_category ) {
 				/* translators: %s: numéro de facture */
-				$order->add_order_note( sprintf( __( 'Factur-X : la facture %s contient des lignes sans TVA pour un client en France. Vérifiez la configuration des taxes de WooCommerce.', 'facturx-woocommerce' ), $invoice->number ) );
+				$order->add_order_note( sprintf( __( 'Factur-X : la facture %s contient des lignes sans TVA pour un client en France. Vérifiez la configuration des taxes de WooCommerce.', 'facture-electronique-factur-x' ), $invoice->number ) );
 				return;
 			}
 		}

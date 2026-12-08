@@ -65,11 +65,11 @@ class Downloads {
 
 		$object = wc_get_order( $id );
 		if ( ! $object ) {
-			wp_die( esc_html__( 'Document introuvable.', 'facturx-woocommerce' ), 404 );
+			wp_die( esc_html__( 'Document introuvable.', 'facture-electronique-factur-x' ), 404 );
 		}
 		$order = $object instanceof \WC_Order_Refund ? wc_get_order( $object->get_parent_id() ) : $object;
 		if ( ! $order || ! $this->can_access( $order ) ) {
-			wp_die( esc_html__( 'Accès refusé.', 'facturx-woocommerce' ), 403 );
+			wp_die( esc_html__( 'Accès refusé.', 'facture-electronique-factur-x' ), 403 );
 		}
 
 		$path = '';
@@ -80,7 +80,7 @@ class Downloads {
 			}
 		}
 		if ( '' === $path ) {
-			wp_die( esc_html__( 'Le fichier de facture est introuvable.', 'facturx-woocommerce' ), 404 );
+			wp_die( esc_html__( 'Le fichier de facture est introuvable.', 'facture-electronique-factur-x' ), 404 );
 		}
 
 		nocache_headers();
@@ -117,7 +117,7 @@ class Downloads {
 			if ( 'invoice' === $document['type'] && '' !== $document['path'] ) {
 				$actions['fxwc_invoice'] = array(
 					'url'  => self::url( $document['object_id'] ),
-					'name' => __( 'Facture', 'facturx-woocommerce' ),
+					'name' => __( 'Facture', 'facture-electronique-factur-x' ),
 				);
 			}
 		}
@@ -142,9 +142,9 @@ class Downloads {
 		if ( empty( $documents ) ) {
 			return;
 		}
-		echo '<section class="fxwc-documents"><h2>' . esc_html__( 'Factures', 'facturx-woocommerce' ) . '</h2><ul>';
+		echo '<section class="fxwc-documents"><h2>' . esc_html__( 'Factures', 'facture-electronique-factur-x' ) . '</h2><ul>';
 		foreach ( $documents as $document ) {
-			$label = 'credit' === $document['type'] ? __( 'Avoir', 'facturx-woocommerce' ) : __( 'Facture', 'facturx-woocommerce' );
+			$label = 'credit' === $document['type'] ? __( 'Avoir', 'facture-electronique-factur-x' ) : __( 'Facture', 'facture-electronique-factur-x' );
 			echo '<li><a href="' . esc_url( self::url( $document['object_id'] ) ) . '">' . esc_html( $label . ' ' . $document['number'] ) . '</a></li>';
 		}
 		echo '</ul></section>';

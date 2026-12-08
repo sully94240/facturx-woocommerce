@@ -1,4 +1,4 @@
-# Factur-X pour WooCommerce
+# Facture électronique Factur-X (plugin WooCommerce)
 
 Plugin WordPress qui émet des factures et avoirs électroniques **Factur-X (profil EN 16931)** pour les boutiques WooCommerce françaises, en vue de l'obligation d'émission du 1er septembre 2027 pour les PME, TPE et micro-entreprises.
 
@@ -29,7 +29,7 @@ Plugin séparé, vendu à part, qui s'appuie sur le plugin gratuit (`Requires Pl
 ## Structure
 
 ```
-facturx-woocommerce.php   amorçage du plugin
+facture-electronique-factur-x.php   amorçage du plugin
 src/Core/                 modèle de facture, XML CII, PDF, identifiants (sans WordPress, testé)
 src/WP/                   réglages, paiement, numérotation, émission, téléchargements, e-mails
 tests/                    tests PHPUnit du cœur

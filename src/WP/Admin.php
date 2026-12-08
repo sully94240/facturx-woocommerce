@@ -42,7 +42,7 @@ class Admin {
 	 */
 	public function add_box() {
 		$screen = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';
-		add_meta_box( 'fxwc-documents', __( 'Factur-X', 'facturx-woocommerce' ), array( $this, 'render' ), $screen, 'side', 'high' );
+		add_meta_box( 'fxwc-documents', __( 'Factur-X', 'facture-electronique-factur-x' ), array( $this, 'render' ), $screen, 'side', 'high' );
 	}
 
 	/**
@@ -57,16 +57,16 @@ class Admin {
 		}
 		$documents = $this->invoicer->documents( $order );
 		if ( empty( $documents ) ) {
-			echo '<p>' . esc_html__( 'Aucune facture émise.', 'facturx-woocommerce' ) . '</p>';
+			echo '<p>' . esc_html__( 'Aucune facture émise.', 'facture-electronique-factur-x' ) . '</p>';
 		} else {
 			echo '<ul>';
 			foreach ( $documents as $document ) {
-				$label = 'credit' === $document['type'] ? __( 'Avoir', 'facturx-woocommerce' ) : __( 'Facture', 'facturx-woocommerce' );
+				$label = 'credit' === $document['type'] ? __( 'Avoir', 'facture-electronique-factur-x' ) : __( 'Facture', 'facture-electronique-factur-x' );
 				echo '<li>' . esc_html( $label ) . ' ';
 				if ( '' !== $document['path'] ) {
 					echo '<a href="' . esc_url( Downloads::url( $document['object_id'] ) ) . '">' . esc_html( $document['number'] ) . '</a>';
 				} else {
-					echo esc_html( $document['number'] ) . ' <em>(' . esc_html__( 'fichier introuvable', 'facturx-woocommerce' ) . ')</em>';
+					echo esc_html( $document['number'] ) . ' <em>(' . esc_html__( 'fichier introuvable', 'facture-electronique-factur-x' ) . ')</em>';
 				}
 				$time = strtotime( $document['date'] );
 				echo ' <span class="description">' . esc_html( $time ? date_i18n( get_option( 'date_format' ), $time ) : $document['date'] ) . '</span></li>';
@@ -91,7 +91,7 @@ class Admin {
 				),
 				self::ACTION_ISSUE . '_' . $order->get_id()
 			);
-			echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Émettre la facture', 'facturx-woocommerce' ) . '</a></p>';
+			echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Émettre la facture', 'facture-electronique-factur-x' ) . '</a></p>';
 		}
 	}
 
@@ -102,7 +102,7 @@ class Admin {
 		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		check_admin_referer( self::ACTION_ISSUE . '_' . $id );
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
-			wp_die( esc_html__( 'Accès refusé.', 'facturx-woocommerce' ), 403 );
+			wp_die( esc_html__( 'Accès refusé.', 'facture-electronique-factur-x' ), 403 );
 		}
 		$order = wc_get_order( $id );
 		if ( $order ) {
@@ -119,9 +119,9 @@ class Admin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . Settings::TAB ) ) . '">' . esc_html__( 'Réglages', 'facturx-woocommerce' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . Settings::TAB ) ) . '">' . esc_html__( 'Réglages', 'facture-electronique-factur-x' ) . '</a>' );
 		if ( ! class_exists( 'FacturXWCPro\\License' ) ) {
-			$links[] = '<a href="' . esc_url( Settings::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Version Pro', 'facturx-woocommerce' ) . '</a>';
+			$links[] = '<a href="' . esc_url( Settings::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Version Pro', 'facture-electronique-factur-x' ) . '</a>';
 		}
 		return $links;
 	}

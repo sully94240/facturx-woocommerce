@@ -16,8 +16,8 @@ use FacturXWC\Core\Identifiers;
  */
 class Checkout {
 
-	const BLOCK_SIREN = 'facturx-woocommerce/siren';
-	const BLOCK_VAT   = 'facturx-woocommerce/vat-number';
+	const BLOCK_SIREN = 'facture-electronique-factur-x/siren';
+	const BLOCK_VAT   = 'facture-electronique-factur-x/vat-number';
 
 	/** @var Settings */
 	private $settings;
@@ -52,13 +52,13 @@ class Checkout {
 	 */
 	public function classic_fields( $fields ) {
 		$fields['billing_siren']      = array(
-			'label'    => __( 'SIREN ou SIRET (professionnels)', 'facturx-woocommerce' ),
+			'label'    => __( 'SIREN ou SIRET (professionnels)', 'facture-electronique-factur-x' ),
 			'required' => false,
 			'class'    => array( 'form-row-first' ),
 			'priority' => 31,
 		);
 		$fields['billing_vat_number'] = array(
-			'label'    => __( 'N° de TVA intracommunautaire', 'facturx-woocommerce' ),
+			'label'    => __( 'N° de TVA intracommunautaire', 'facture-electronique-factur-x' ),
 			'required' => false,
 			'class'    => array( 'form-row-last' ),
 			'priority' => 32,
@@ -90,7 +90,7 @@ class Checkout {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'       => self::BLOCK_SIREN,
-				'label'    => __( 'SIREN ou SIRET (professionnels)', 'facturx-woocommerce' ),
+				'label'    => __( 'SIREN ou SIRET (professionnels)', 'facture-electronique-factur-x' ),
 				'location' => 'order',
 				'type'     => 'text',
 				'required' => false,
@@ -99,7 +99,7 @@ class Checkout {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'       => self::BLOCK_VAT,
-				'label'    => __( 'N° de TVA intracommunautaire', 'facturx-woocommerce' ),
+				'label'    => __( 'N° de TVA intracommunautaire', 'facture-electronique-factur-x' ),
 				'location' => 'order',
 				'type'     => 'text',
 				'required' => false,
@@ -137,10 +137,10 @@ class Checkout {
 	private function errors( $siren, $vat ) {
 		$errors = array();
 		if ( '' !== trim( $siren ) && '' === Identifiers::siren_from( $siren ) ) {
-			$errors['fxwc_invalid_siren'] = __( 'Le SIREN ou SIRET saisi est invalide.', 'facturx-woocommerce' );
+			$errors['fxwc_invalid_siren'] = __( 'Le SIREN ou SIRET saisi est invalide.', 'facture-electronique-factur-x' );
 		}
 		if ( '' !== trim( $vat ) && ! Identifiers::is_valid_vat( $vat ) ) {
-			$errors['fxwc_invalid_vat'] = __( 'Le numéro de TVA intracommunautaire saisi est invalide.', 'facturx-woocommerce' );
+			$errors['fxwc_invalid_vat'] = __( 'Le numéro de TVA intracommunautaire saisi est invalide.', 'facture-electronique-factur-x' );
 		}
 		return $errors;
 	}

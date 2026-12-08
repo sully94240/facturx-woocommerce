@@ -67,7 +67,7 @@ class PdfRenderer {
 		$pdf->footer_font = self::FONT;
 		$pdf->SetTitle( $this->text( $this->title( $invoice ) . ' ' . $invoice->number ) );
 		$pdf->SetAuthor( $this->text( $invoice->seller->name ) );
-		$pdf->SetCreator( 'Factur-X pour WooCommerce' );
+		$pdf->SetCreator( 'Facture électronique Factur-X' );
 		$pdf->SetAutoPageBreak( true, 20 );
 		$pdf->SetMargins( 15, 15, 15 );
 		$pdf->AliasNbPages();

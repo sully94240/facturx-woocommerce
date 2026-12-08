@@ -37,7 +37,7 @@ class Backfill {
 	 * @return array
 	 */
 	public function add_action( $actions ) {
-		$actions[ self::ACTION ] = __( 'Émettre les factures Factur-X', 'facturx-woocommerce-pro' );
+		$actions[ self::ACTION ] = __( 'Émettre les factures Factur-X', 'facture-electronique-factur-x-pro' );
 		return $actions;
 	}
 
@@ -108,14 +108,14 @@ class Backfill {
 		$skipped = isset( $_GET['fxwcp_skipped'] ) ? absint( $_GET['fxwcp_skipped'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$failed  = isset( $_GET['fxwcp_failed'] ) ? absint( $_GET['fxwcp_failed'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		/* translators: %d: nombre de factures */
-		$message = sprintf( _n( '%d facture émise.', '%d factures émises.', $issued, 'facturx-woocommerce-pro' ), $issued );
+		$message = sprintf( _n( '%d facture émise.', '%d factures émises.', $issued, 'facture-electronique-factur-x-pro' ), $issued );
 		if ( $skipped ) {
 			/* translators: %d: nombre de commandes */
-			$message .= ' ' . sprintf( _n( '%d commande ignorée (déjà facturée ou non payée).', '%d commandes ignorées (déjà facturées ou non payées).', $skipped, 'facturx-woocommerce-pro' ), $skipped );
+			$message .= ' ' . sprintf( _n( '%d commande ignorée (déjà facturée ou non payée).', '%d commandes ignorées (déjà facturées ou non payées).', $skipped, 'facture-electronique-factur-x-pro' ), $skipped );
 		}
 		if ( $failed ) {
 			/* translators: %d: nombre de commandes */
-			$message .= ' ' . sprintf( _n( '%d échec : voir la note de la commande.', '%d échecs : voir les notes des commandes.', $failed, 'facturx-woocommerce-pro' ), $failed );
+			$message .= ' ' . sprintf( _n( '%d échec : voir la note de la commande.', '%d échecs : voir les notes des commandes.', $failed, 'facture-electronique-factur-x-pro' ), $failed );
 		}
 		printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', $failed ? 'warning' : 'success', esc_html( $message ) );
 	}

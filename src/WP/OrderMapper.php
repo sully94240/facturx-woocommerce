@@ -26,8 +26,8 @@ class OrderMapper {
 	const EU_COUNTRIES = array( 'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK' );
 
 	/** Clés des champs ajoutés au paiement (classique puis blocs). */
-	const META_SIREN = array( '_billing_siren', '_wc_other/facturx-woocommerce/siren' );
-	const META_VAT   = array( '_billing_vat_number', '_wc_other/facturx-woocommerce/vat-number' );
+	const META_SIREN = array( '_billing_siren', '_wc_other/facture-electronique-factur-x/siren' );
+	const META_VAT   = array( '_billing_vat_number', '_wc_other/facture-electronique-factur-x/vat-number' );
 
 	/** @var Settings */
 	private $settings;

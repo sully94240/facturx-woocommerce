@@ -1,4 +1,4 @@
-=== Factur-X pour WooCommerce ===
+=== Facture électronique Factur-X ===
 Contributors: sully94240
 Tags: facture électronique, factur-x, facturation, avoir, tva
 Requires at least: 6.4

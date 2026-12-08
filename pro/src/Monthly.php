@@ -54,16 +54,16 @@ class Monthly {
 	 */
 	public function fields( $fields ) {
 		$fields[] = array(
-			'title' => __( 'Comptable', 'facturx-woocommerce-pro' ),
+			'title' => __( 'Comptable', 'facture-electronique-factur-x-pro' ),
 			'type'  => 'title',
 			'id'    => 'fxwcp_accountant_section',
 		);
 		$fields[] = array(
-			'title'       => __( 'E-mail du comptable', 'facturx-woocommerce-pro' ),
+			'title'       => __( 'E-mail du comptable', 'facture-electronique-factur-x-pro' ),
 			'id'          => 'fxwcp_accountant_email',
 			'type'        => 'email',
 			'placeholder' => 'cabinet@exemple.fr',
-			'desc'        => __( 'Le 1er de chaque mois, il reçoit les factures et le journal des ventes du mois précédent. Vous êtes en copie.', 'facturx-woocommerce-pro' ),
+			'desc'        => __( 'Le 1er de chaque mois, il reçoit les factures et le journal des ventes du mois précédent. Vous êtes en copie.', 'facture-electronique-factur-x-pro' ),
 			'css'         => 'width:100%;max-width:400px',
 		);
 		$fields[] = array(

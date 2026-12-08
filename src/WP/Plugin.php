@@ -57,6 +57,6 @@ class Plugin {
 		( new Downloads( $this->invoicer ) )->register();
 		( new Emails( $this->settings, $this->invoicer ) )->register();
 
-		load_plugin_textdomain( 'facturx-woocommerce', false, dirname( plugin_basename( FXWC_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'facture-electronique-factur-x', false, dirname( plugin_basename( FXWC_FILE ) ) . '/languages' );
 	}
 }
